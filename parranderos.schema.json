@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kosmora:parranderos",
+  "title": "Parranderos",
+  "$defs": {
+    "Comentarios": {
+      "title": "Comentarios",
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "id_bar": {
+          "type": "number"
+        },
+        "nombre_bar": {
+          "type": "string"
+        },
+        "comentarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "autor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "texto",
+              "autor"
+            ]
+          }
+        }
+      },
+      "required": [
+        "_id",
+        "id_bar"
+      ]
+    },
+    "Eventos": {
+      "title": "Eventos",
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{24}$"
+        },
+        "id_bar": {
+          "type": "string"
+        },
+        "nombre_bar": {
+          "type": "string"
+        },
+        "eventos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nombre": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "nombre"
+            ]
+          }
+        }
+      },
+      "required": [
+        "_id",
+        "id_bar"
+      ]
+    }
+  }
+}

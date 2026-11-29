@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "Parranderos",
+  "database": "parranderos",
+  "collections": [
+    {
+      "id": "c_mx1e4aad0426",
+      "name": "Comentarios",
+      "x": 192,
+      "y": 828,
+      "color": "#7d5260",
+      "fields": [
+        {
+          "id": "f_mx1e4aad1vp3",
+          "name": "id_bar",
+          "type": "Number",
+          "required": true
+        },
+        {
+          "id": "f_mx1ebc964cuz",
+          "name": "nombre_bar",
+          "type": "String"
+        },
+        {
+          "id": "f_mx1ebi7t5zkq",
+          "name": "comentarios",
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "fields": [
+              {
+                "id": "f_mx1eifhyanz1",
+                "name": "texto",
+                "type": "String",
+                "required": true
+              },
+              {
+                "id": "f_mx1eiit5bwkh",
+                "name": "autor",
+                "type": "String",
+                "required": true
+              }
+            ]
+          }
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "c_mx1e4dhz2see",
+      "name": "Eventos",
+      "x": 532,
+      "y": 828,
+      "color": "#b3261e",
+      "fields": [
+        {
+          "id": "f_mx1e4dhz3xmp",
+          "name": "id_bar",
+          "type": "String",
+          "required": true
+        },
+        {
+          "id": "f_mx1eevbu6x17",
+          "name": "nombre_bar",
+          "type": "String"
+        },
+        {
+          "id": "f_mx1eeybk74j6",
+          "name": "eventos",
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "fields": [
+              {
+                "id": "f_mx1efd7a8e6i",
+                "name": "nombre",
+                "type": "String",
+                "required": true
+              }
+            ]
+          }
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}
