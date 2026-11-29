@@ -4,16 +4,16 @@
 const database = db.getSiblingDB("parranderos");
 const existing = database.getCollectionNames();
 
-// Bebedores
-if (existing.includes("Bebedores")) {
-  database.runCommand({ collMod: "Bebedores", validator: {
+// Comentarios
+if (existing.includes("Comentarios")) {
+  database.runCommand({ collMod: "Comentarios", validator: {
       "$jsonSchema": {
         "bsonType": "object",
         "properties": {
           "_id": {
             "bsonType": "objectId"
           },
-          "id": {
+          "id_bar": {
             "bsonType": [
               "int",
               "long",
@@ -21,234 +21,92 @@ if (existing.includes("Bebedores")) {
               "decimal"
             ]
           },
-          "nombre": {
+          "nombre_bar": {
             "bsonType": "string"
-          },
-          "apellido": {
-            "bsonType": "string"
-          },
-          "edad": {
-            "bsonType": "int"
-          },
-          "ciudad": {
-            "bsonType": "string"
-          },
-          "presupuesto": {
-            "bsonType": "string"
-          },
-          "gustan": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "objectId"
-            }
-          }
-        },
-        "required": [
-          "id"
-        ]
-      }
-    }, validationLevel: "moderate" });
-} else {
-  database.createCollection("Bebedores", { validator: {
-      "$jsonSchema": {
-        "bsonType": "object",
-        "properties": {
-          "_id": {
-            "bsonType": "objectId"
-          },
-          "id": {
-            "bsonType": [
-              "int",
-              "long",
-              "double",
-              "decimal"
-            ]
-          },
-          "nombre": {
-            "bsonType": "string"
-          },
-          "apellido": {
-            "bsonType": "string"
-          },
-          "edad": {
-            "bsonType": "int"
-          },
-          "ciudad": {
-            "bsonType": "string"
-          },
-          "presupuesto": {
-            "bsonType": "string"
-          },
-          "gustan": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "objectId"
-            }
-          }
-        },
-        "required": [
-          "id"
-        ]
-      }
-    }, validationLevel: "moderate" });
-}
-
-// Bebidas
-if (existing.includes("Bebidas")) {
-  database.runCommand({ collMod: "Bebidas", validator: {
-      "$jsonSchema": {
-        "bsonType": "object",
-        "properties": {
-          "_id": {
-            "bsonType": "objectId"
-          },
-          "id": {
-            "bsonType": [
-              "int",
-              "long",
-              "double",
-              "decimal"
-            ]
-          },
-          "tipo": {
-            "bsonType": "string"
-          },
-          "nombre": {
-            "bsonType": "string"
-          },
-          "grado_alcohol": {
-            "bsonType": "double"
-          },
-          "foto": {
-            "bsonType": "string"
-          }
-        },
-        "required": [
-          "id",
-          "tipo"
-        ]
-      }
-    }, validationLevel: "moderate" });
-} else {
-  database.createCollection("Bebidas", { validator: {
-      "$jsonSchema": {
-        "bsonType": "object",
-        "properties": {
-          "_id": {
-            "bsonType": "objectId"
-          },
-          "id": {
-            "bsonType": [
-              "int",
-              "long",
-              "double",
-              "decimal"
-            ]
-          },
-          "tipo": {
-            "bsonType": "string"
-          },
-          "nombre": {
-            "bsonType": "string"
-          },
-          "grado_alcohol": {
-            "bsonType": "double"
-          },
-          "foto": {
-            "bsonType": "string"
-          }
-        },
-        "required": [
-          "id",
-          "tipo"
-        ]
-      }
-    }, validationLevel: "moderate" });
-}
-
-// Bares
-if (existing.includes("Bares")) {
-  database.runCommand({ collMod: "Bares", validator: {
-      "$jsonSchema": {
-        "bsonType": "object",
-        "properties": {
-          "_id": {
-            "bsonType": "objectId"
-          },
-          "id": {
-            "bsonType": [
-              "int",
-              "long",
-              "double",
-              "decimal"
-            ]
-          },
-          "nombre": {
-            "bsonType": "string"
-          },
-          "ciudad": {
-            "bsonType": "string"
-          },
-          "sede_direccion": {
-            "bsonType": "string"
-          },
-          "presupuesto": {
-            "bsonType": "string"
-          },
-          "foto": {
-            "bsonType": "string"
-          },
-          "sirve": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "objectId"
-            }
-          },
-          "visitas": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "object",
-              "properties": {
-                "bebidas": {
-                  "bsonType": "array",
-                  "items": {
-                    "bsonType": "object",
-                    "properties": {
-                      "bebida": {
-                        "bsonType": "objectId"
-                      },
-                      "cantidad": {
-                        "bsonType": "int"
-                      }
-                    },
-                    "required": [
-                      "bebida",
-                      "cantidad"
-                    ]
-                  }
-                },
-                "bebedor": {
-                  "bsonType": "objectId"
-                },
-                "fecha_visita": {
-                  "bsonType": "date"
-                },
-                "total_consumo": {
-                  "bsonType": "double"
-                }
-              },
-              "required": [
-                "bebidas",
-                "bebedor",
-                "fecha_visita"
-              ]
-            }
           },
           "comentarios": {
             "bsonType": "array",
             "items": {
-              "bsonType": "string"
+              "bsonType": "object",
+              "properties": {
+                "texto": {
+                  "bsonType": "string"
+                },
+                "autor": {
+                  "bsonType": "string"
+                }
+              },
+              "required": [
+                "texto",
+                "autor"
+              ]
             }
+          }
+        },
+        "required": [
+          "id_bar"
+        ]
+      }
+    }, validationLevel: "moderate" });
+} else {
+  database.createCollection("Comentarios", { validator: {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_bar": {
+            "bsonType": [
+              "int",
+              "long",
+              "double",
+              "decimal"
+            ]
+          },
+          "nombre_bar": {
+            "bsonType": "string"
+          },
+          "comentarios": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "texto": {
+                  "bsonType": "string"
+                },
+                "autor": {
+                  "bsonType": "string"
+                }
+              },
+              "required": [
+                "texto",
+                "autor"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id_bar"
+        ]
+      }
+    }, validationLevel: "moderate" });
+}
+
+// Eventos
+if (existing.includes("Eventos")) {
+  database.runCommand({ collMod: "Eventos", validator: {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_bar": {
+            "bsonType": "string"
+          },
+          "nombre_bar": {
+            "bsonType": "string"
           },
           "eventos": {
             "bsonType": "array",
@@ -257,108 +115,32 @@ if (existing.includes("Bares")) {
               "properties": {
                 "nombre": {
                   "bsonType": "string"
-                },
-                "descripcion": {
-                  "bsonType": "string"
-                },
-                "fecha": {
-                  "bsonType": "date"
                 }
               },
               "required": [
-                "nombre",
-                "fecha"
+                "nombre"
               ]
             }
           }
         },
         "required": [
-          "id"
+          "id_bar"
         ]
       }
     }, validationLevel: "moderate" });
 } else {
-  database.createCollection("Bares", { validator: {
+  database.createCollection("Eventos", { validator: {
       "$jsonSchema": {
         "bsonType": "object",
         "properties": {
           "_id": {
             "bsonType": "objectId"
           },
-          "id": {
-            "bsonType": [
-              "int",
-              "long",
-              "double",
-              "decimal"
-            ]
-          },
-          "nombre": {
+          "id_bar": {
             "bsonType": "string"
           },
-          "ciudad": {
+          "nombre_bar": {
             "bsonType": "string"
-          },
-          "sede_direccion": {
-            "bsonType": "string"
-          },
-          "presupuesto": {
-            "bsonType": "string"
-          },
-          "foto": {
-            "bsonType": "string"
-          },
-          "sirve": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "objectId"
-            }
-          },
-          "visitas": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "object",
-              "properties": {
-                "bebidas": {
-                  "bsonType": "array",
-                  "items": {
-                    "bsonType": "object",
-                    "properties": {
-                      "bebida": {
-                        "bsonType": "objectId"
-                      },
-                      "cantidad": {
-                        "bsonType": "int"
-                      }
-                    },
-                    "required": [
-                      "bebida",
-                      "cantidad"
-                    ]
-                  }
-                },
-                "bebedor": {
-                  "bsonType": "objectId"
-                },
-                "fecha_visita": {
-                  "bsonType": "date"
-                },
-                "total_consumo": {
-                  "bsonType": "double"
-                }
-              },
-              "required": [
-                "bebidas",
-                "bebedor",
-                "fecha_visita"
-              ]
-            }
-          },
-          "comentarios": {
-            "bsonType": "array",
-            "items": {
-              "bsonType": "string"
-            }
           },
           "eventos": {
             "bsonType": "array",
@@ -367,23 +149,16 @@ if (existing.includes("Bares")) {
               "properties": {
                 "nombre": {
                   "bsonType": "string"
-                },
-                "descripcion": {
-                  "bsonType": "string"
-                },
-                "fecha": {
-                  "bsonType": "date"
                 }
               },
               "required": [
-                "nombre",
-                "fecha"
+                "nombre"
               ]
             }
           }
         },
         "required": [
-          "id"
+          "id_bar"
         ]
       }
     }, validationLevel: "moderate" });
